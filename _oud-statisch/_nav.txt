@@ -1,0 +1,1 @@
+<header class="nav"><div class="wrap"><a href="index.html"><img src="logo.svg" alt="ElvynMethode.nl"></a><a class="btn small" href="checkout.html">Direct toegang – €37</a></div></header>

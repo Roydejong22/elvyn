@@ -1,0 +1,51 @@
+<!doctype html><html lang="nl"><head>
+@@HEAD@@
+<title>Afrekenen – Wat Stuur Ik Terug?</title><meta name="robots" content="noindex">
+</head><body>
+@@NAV@@
+<section style="padding:40px 0 96px"><div class="wrap">
+<div class="steps-bar"><span>1. Methode</span><span class="on">2. Gegevens &amp; betalen</span><span>3. Download</span></div>
+<div class="co-grid">
+<div class="card">
+<h2 style="font-size:32px">Bijna klaar, nog één stap</h2>
+<p class="t2">Vul je gegevens in. Je rekent daarna veilig af via Stripe (iDEAL, creditcard, Bancontact, Apple Pay).</p>
+<form id="co" novalidate>
+<label for="naam">Voornaam</label><input type="text" id="naam" autocomplete="given-name" required>
+<label for="email">E-mailadres (hier ontvang je je download)</label><input type="email" id="email" autocomplete="email" required>
+<label class="cb"><input type="checkbox" id="av" required> <span>Ik ga akkoord met de <a href="algemene-voorwaarden.html" target="_blank">algemene voorwaarden</a> en heb de <a href="privacy.html" target="_blank">privacyverklaring</a> gelezen.</span></label>
+<label class="cb"><input type="checkbox" id="herroep" required> <span>Ik stem ermee in dat de digitale inhoud direct na betaling wordt geleverd en <b>verklaar afstand te doen van mijn herroepingsrecht</b> zodra de levering is begonnen.</span></label>
+<button class="btn block" id="pay" type="submit" disabled style="margin-top:24px">Veilig betalen – €<span class="js-prijs">37</span> @@i:arrow-right@@</button>
+<p id="err" style="color:var(--neg);font-size:15px;margin:12px 0 0;display:none"></p>
+<p class="muted center" style="font-size:14px;margin:16px 0 0">@@i:lock@@ Beveiligde verbinding · betaling via Stripe · wij zien nooit je bankgegevens</p>
+</form>
+</div>
+<aside>
+<div class="card">
+<h3>Je bestelling</h3>
+<img src="mockup.webp" alt="" style="width:140px;display:block;margin:0 auto 6px">
+<div class="summary-line"><span>Wat Stuur Ik Terug? – De Elvyn Methode<br><small class="muted">150+ berichten · digitale download</small></span><span><s class="muted js-van-wrap">€<span class="js-van">97</span></s></span></div>
+<div class="summary-line js-van-wrap"><span>Introductiekorting</span><span style="color:var(--pos)">– €<span class="js-korting">60</span></span></div>
+<div class="summary-line total"><span>Totaal (incl. btw)</span><span>€<span class="js-prijs">37</span></span></div>
+<ul class="checks" style="font-size:16px;margin:16px 0 0">
+<li>@@i:check@@<span>Direct toegang na betaling</span></li><li>@@i:check@@<span>Opgesteld met drie echtscheidingsadvocaten</span></li><li>@@i:check@@<span>30 dagen Rust-garantie</span></li><li>@@i:check@@<span>Eenmalig, geen abonnement</span></li>
+</ul></div>
+</aside>
+</div></div></section>
+@@FOOTER@@
+<script>
+document.querySelectorAll('.js-prijs').forEach(e=>e.textContent=ELVYN.prijs);
+document.querySelectorAll('.js-van').forEach(e=>e.textContent=ELVYN.vanPrijs);
+document.querySelectorAll('.js-korting').forEach(e=>e.textContent=ELVYN.vanPrijs-ELVYN.prijs);
+if(!ELVYN.vanPrijs)document.querySelectorAll('.js-van-wrap').forEach(e=>e.remove());
+const f=document.getElementById('co'),pay=document.getElementById('pay'),err=document.getElementById('err');
+const valid=()=>f.naam.value.trim()&&/^\S+@\S+\.\S+$/.test(f.email.value)&&f.av.checked&&f.herroep.checked;
+f.addEventListener('input',()=>pay.disabled=!valid());
+f.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;
+ if(ELVYN.stripePaymentLink.includes('JOUW_LINK')){err.style.display='block';err.textContent='Stripe Payment Link is nog niet ingesteld in config.js.';return;}
+ try{sessionStorage.setItem('elvyn_naam',f.naam.value.trim())}catch(_){}
+ const u=new URL(ELVYN.stripePaymentLink);
+ u.searchParams.set('prefilled_email',f.email.value.trim());
+ u.searchParams.set('locale','nl');
+ location.href=u.toString();});
+</script>
+</body></html>

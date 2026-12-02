@@ -1,0 +1,262 @@
+/* ElvynMethode.nl — richting: kalm, standvastig, een beetje warm.
+   Wereld: 's avonds aan de keukentafel met de telefoon; navy en perzik uit de bundel.
+   Warm neutraal palet, één accent (perzik), signatuur: de perzikkleurige handgetrokken onderstreping.
+
+   Layout: viewport-gebaseerd. Elke hoofdsectie is minstens één scherm hoog (min-height, nooit vaste height),
+   de hero past met topbalk + navigatie + CTA binnen het eerste scherm. Typografie en witruimte schalen mee
+   met de schermhoogte (svh) én -breedte (vw), binnen vaste onder- en bovengrenzen. Past iets niet, dan scrollt
+   de pagina gewoon door: niets wordt afgekapt of verborgen. */
+:root{
+  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;
+  --ink:#13223a;--text-2:#4f5666;--muted:#6f7482;
+  --line:rgba(19,34,58,.09);--line-2:rgba(19,34,58,.16);
+  --accent:#f4ab8c;--accent-ink:#b4532c;--navy:#13223a;--navy-2:#1c2d48;
+  --pos:#2f7d55;--neg:#b8443a;
+  --r-ctl:10px;--r-card:16px;--r-panel:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+
+  /* vaste hoogtes van de bovenkant, zodat de hero precies kan rekenen */
+  --topbar:36px;--nav-h:64px;
+  --chrome:calc(var(--topbar) + var(--nav-h) + 1px);
+  /* witruimte die meeschaalt met de schermhoogte */
+  --sec-pad:clamp(48px,9svh,96px);
+  --head-gap:clamp(24px,5svh,48px);
+  --gutter:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h)}
+body{margin:0;font-family:var(--font-sans),system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;font-weight:400;overflow-x:clip}
+h1,h2,h3{font-family:var(--font-serif),Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 16px;color:var(--ink);overflow-wrap:break-word}
+h1{font-size:clamp(34px,min(5.4vw,6.8svh),64px);letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(30px,min(3.6vw,5.4svh),44px);letter-spacing:-.015em}
+h3{font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;margin-bottom:8px}
+p{margin:0 0 16px}
+a{color:var(--accent-ink)}img{max-width:100%;height:auto}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 max(var(--gutter),env(safe-area-inset-right)) 0 max(var(--gutter),env(safe-area-inset-left))}
+.narrow{max-width:760px}
+.center{text-align:center}.muted{color:var(--muted)}.t2{color:var(--text-2)}
+.lead{font-size:clamp(16px,calc(12px + .9svh),19px);line-height:1.55;color:var(--text-2);max-width:36rem}
+.center .lead{margin-left:auto;margin-right:auto}
+.lead strong{font-weight:600;color:var(--ink)}
+.kicker{display:block;font-size:15px;font-weight:500;color:var(--accent-ink);margin-bottom:clamp(8px,1.4svh,12px)}
+.num{font-variant-numeric:tabular-nums}
+
+/* signatuur: handgetrokken onderstreping */
+.swoosh{position:relative;white-space:nowrap}
+.swoosh:after{content:"";position:absolute;left:2%;right:2%;bottom:-.12em;height:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q100 1 197 8' stroke='%23f4ab8c' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+
+/* iconen */
+.i{flex:none;display:inline-block;vertical-align:-3px}
+
+/* topbalk + navigatie (vaste hoogtes, zie --topbar en --nav-h) */
+.topbar{height:var(--topbar);line-height:var(--topbar);text-align:center;padding:0 16px;background:var(--navy);color:#e9e4da;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+header.nav img{height:36px;display:block}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:var(--accent);color:var(--navy);font:600 16px/1 var(--font-sans),system-ui,sans-serif;text-decoration:none;border-radius:var(--r-ctl);border:0;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:#f19c78}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.small{height:36px;padding:0 16px;font-size:15px}
+.btn.block{display:flex;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:active{transform:none}
+
+/* secties */
+section{padding:var(--sec-pad) 0}
+/* hoofdsecties: minstens één scherm hoog (onder de sticky navigatie), inhoud verticaal gecentreerd */
+.landing>section,.screen{min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:center}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:640px;margin-bottom:var(--head-gap)}
+.section-head.center{margin-left:auto;margin-right:auto}
+.section-head .lead{margin-bottom:0}
+
+/* hero: topbalk + navigatie + hero = precies het eerste scherm */
+.landing>section.hero{--hero-pad:clamp(20px,5svh,64px);--hero-gap:clamp(12px,2.6svh,24px);min-height:calc(100svh - var(--chrome));padding:var(--hero-pad) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(32px,min(4.4vw,6.2svh),56px)}
+.hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:var(--hero-gap)}
+.hero-copy>*,.hero-copy>.checks{margin:0}
+.hero-cta{margin-top:clamp(0px,1svh,8px)}
+.hero-img{display:block;width:auto;height:auto;margin:0 auto;max-width:min(100%,540px);max-height:calc(100svh - var(--chrome) - 2*var(--hero-pad));filter:drop-shadow(0 24px 32px rgba(19,34,58,.16))}
+.checks{list-style:none;padding:0;margin:0 0 32px}
+.checks li{display:flex;gap:12px;align-items:flex-start;margin:0 0 clamp(6px,1.2svh,12px);color:var(--text-2)}
+.checks li:last-child{margin-bottom:0}
+.checks li .i{color:var(--accent-ink);margin-top:4px}
+.meta{margin:clamp(10px,1.8svh,16px) 0 0;font-size:14px;color:var(--muted)}
+
+/* kaarten */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(20px,3svh,24px)}
+.alt .card{background:var(--bg)}
+.card p{margin:0;color:var(--text-2)}
+.card>.i{color:var(--muted);margin-bottom:12px;display:block}
+
+/* probleem: "Herken je dit?" — late avond, navy, een ex die blijft doorsturen (AIDA) */
+.pain{--sec-pad:clamp(32px,6svh,96px);background:var(--navy);color:#d9d4cb}
+.pain h2{color:#fff}
+.pain a:focus-visible{outline-color:var(--accent)}
+.pain-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"head phone" "body phone";column-gap:clamp(40px,6vw,88px);row-gap:clamp(16px,3svh,28px);align-items:center}
+.pain-head{grid-area:head;align-self:end}
+.pain-head h2{margin-bottom:clamp(8px,1.6svh,14px)}
+.pain-time{margin:0;font-size:clamp(17px,calc(12px + 1svh),20px);font-weight:500;color:var(--accent)}
+.pain-body{grid-area:body;align-self:start}
+.pain-feel{margin:0 0 clamp(16px,3svh,28px);font-family:var(--font-serif),Georgia,serif;font-size:clamp(20px,min(2.2vw,3.2svh),26px);line-height:1.3;color:#fff}
+.pain-list{list-style:none;margin:0;padding:0}
+.pain-list li{padding:clamp(10px,1.8svh,14px) 0;border-top:1px solid rgba(255,255,255,.1);font-size:16px;line-height:1.5;color:#b9bfcb}
+.pain-list li:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.pain-list b{color:#fff;font-weight:600}
+.pain-turn{margin-top:clamp(18px,3.4svh,32px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px}
+.pain-turn p{margin:0;max-width:30rem;font-size:17px;color:#e9e4da}
+.pain-turn b{color:var(--accent);font-weight:600}
+.pain-turn a{display:inline-flex;align-items:center;gap:8px;padding-bottom:2px;border-bottom:1px solid var(--accent);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap;transition:color .16s var(--ease)}
+.pain-turn a:hover{color:var(--accent)}
+
+.phone{grid-area:phone;justify-self:center;width:min(100%,360px);padding:10px;background:#0e1d31;border:1px solid rgba(255,255,255,.1);border-radius:32px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.phone-head{display:flex;align-items:center;gap:12px;padding:10px 12px 12px;border-bottom:1px solid rgba(255,255,255,.08)}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;font-weight:600;font-size:15px}
+.phone-head b{display:block;color:#fff;font-size:15px;line-height:1.2}
+.phone-head small{font-size:12px;color:var(--accent)}
+.phone-body{display:flex;flex-direction:column;gap:clamp(4px,.9svh,6px);padding:clamp(8px,1.6svh,12px) 6px}
+.phone-day{align-self:center;margin:0 0 6px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.06);font-size:11px;color:#8d95a6}
+.ex-msg{align-self:flex-start;max-width:85%;padding:9px 13px;border-radius:16px;border-bottom-left-radius:4px;background:var(--navy-2);color:#ecebe6;font-size:15px;line-height:1.4}
+.ex-msg:nth-of-type(5){background:rgba(184,68,58,.32)}
+.ex-msg small{float:right;margin:6px 0 0 10px;font-size:11px;line-height:1;color:#8d95a6}
+.ex-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;border-bottom-left-radius:4px;background:var(--navy-2)}
+.ex-typing span{width:6px;height:6px;border-radius:50%;background:#8d95a6;animation:typing-dot 1.2s infinite}
+.ex-typing span:nth-child(2){animation-delay:.15s}.ex-typing span:nth-child(3){animation-delay:.3s}
+.phone-input{display:flex;align-items:center;height:42px;margin:4px 2px 2px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.06);color:#b9bfcb;font-size:14px;white-space:nowrap;overflow:hidden}
+.phone-input i{width:1.5px;height:18px;margin-left:1px;background:var(--accent);animation:caret 1s steps(1) infinite}
+/* berichten komen één voor één binnen (ruimte blijft gereserveerd, dus niets verspringt) */
+.phone[data-fase=wacht] .ex-msg,.phone[data-fase=wacht] .ex-typing{opacity:0}
+.phone[data-fase=speelt] .ex-msg,.phone[data-fase=speelt] .ex-typing{opacity:0;animation:msg-in .45s var(--ease) forwards;animation-delay:calc(.3s + var(--i) * .85s)}
+@keyframes msg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes typing-dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-2px)}}
+@keyframes caret{50%{opacity:0}}
+
+/* moment: het gesprek */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-panel);padding:clamp(20px,3svh,24px)}
+.chat-label{font-size:14px;font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.chat-label .dot{width:8px;height:8px;border-radius:50%}
+.bubble{max-width:88%;padding:12px 16px;border-radius:16px;margin:0 0 8px;font-size:16px;line-height:1.5}
+.bubble.them{background:var(--raised);border-bottom-left-radius:4px}
+.bubble.you{margin-left:auto;background:#fbe2d6;border-bottom-right-radius:4px}
+.bubble.bad{background:#f3dcd8}
+.bubble small{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.chat-result{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+
+/* stappen */
+.steps{counter-reset:s}
+.step{position:relative;padding-left:56px;margin:0 0 clamp(16px,3svh,24px)}
+.step:last-child{margin-bottom:0}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--raised);color:var(--ink);font-weight:600;display:grid;place-items:center;font-size:15px}
+.step b{font-weight:600}
+
+/* aanbod */
+.offer{background:var(--navy);color:#e9e4da;border-radius:var(--r-panel);padding:clamp(32px,6svh,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.offer h2{color:#fff}
+.offer .kicker{color:var(--accent)}
+.offer .checks li{color:#d9d4cb}.offer .checks li .i{color:var(--accent)}
+.pricebox{background:var(--navy-2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:clamp(20px,4svh,32px);text-align:center}
+.offer-img{display:block;width:auto;height:auto;max-width:min(100%,240px);max-height:clamp(120px,24svh,252px);margin:0 auto clamp(8px,1.6svh,16px)}
+.price{font-family:var(--font-serif),serif;font-weight:500;font-size:clamp(48px,8svh,64px);color:#fff;line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+.price s{font-size:24px;color:#9aa3b5;margin-right:12px;font-weight:400}
+.pricebox .small{font-size:14px;color:#a7aebd;margin:0 0 clamp(16px,3svh,24px)}
+.pricebox .pay{font-size:14px;color:#a7aebd;margin:clamp(10px,2svh,16px) 0 0}
+.guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(20px,3svh,24px);margin-top:clamp(16px,3svh,24px)}
+.guarantee .i{color:var(--accent-ink);margin-top:3px}
+.guarantee p{margin:0;color:var(--text-2)}
+
+/* faq */
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px}
+details:last-child{margin-bottom:0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:12px 0 0;color:var(--text-2)}
+
+/* slot */
+.closing .lead{margin-bottom:clamp(20px,4svh,32px)}
+
+/* footer */
+footer{background:#0e1d31;color:#b9bfcb;padding:48px 0 32px;font-size:15px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px;font-weight:600}
+footer .links a{display:block;margin-bottom:4px}
+footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:32px;padding-top:20px;font-size:13px;color:#8d95a6}
+.sticky-cta{display:none}
+
+/* checkout: formulier, betaalknop én besteloverzicht binnen het eerste scherm */
+section.checkout{padding:clamp(16px,3.5svh,40px) 0 clamp(24px,5svh,64px)}
+.checkout h2{font-size:clamp(24px,4.4svh,32px);margin-bottom:clamp(6px,1.4svh,16px)}
+.checkout h3{margin-bottom:clamp(4px,1svh,8px)}
+.checkout .steps-bar{margin-bottom:clamp(10px,2svh,24px)}
+.checkout .card{padding:clamp(18px,3.2svh,32px)}
+.co-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,2.6vw,32px);align-items:start}
+.co-fields{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);column-gap:16px}
+.checkout .cb{font-size:clamp(14px,calc(10px + .7svh),15px)}
+.co-pay{margin-top:clamp(12px,2.4svh,24px)}
+.co-trust{font-size:14px;margin:clamp(8px,1.6svh,16px) 0 0}
+.co-img{display:block;width:auto;height:auto;max-width:140px;max-height:clamp(60px,calc(25svh - 90px),147px);margin:0 auto clamp(2px,.8svh,6px)}
+.checkout .summary-line{padding:clamp(8px,1.6svh,12px) 0}
+.co-checks{font-size:clamp(15px,calc(10px + .8svh),16px);line-height:1.5;margin:clamp(10px,2svh,16px) 0 0}
+label{display:block;font-weight:600;margin:clamp(10px,1.8svh,16px) 0 8px;font-size:15px}
+input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r-ctl);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cb{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin:clamp(10px,1.8svh,16px) 0;color:var(--text-2)}
+.cb input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.summary-line{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.summary-line.total{font-weight:600;font-size:18px;border:0}
+.steps-bar{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:24px;flex-wrap:wrap}
+.steps-bar span{padding:4px 12px;border-radius:6px;background:var(--raised)}
+.steps-bar .on{background:var(--navy);color:#fff}
+.legal-doc h2{font-size:24px;margin-top:40px}.legal-doc{padding:48px 24px 96px}
+.legal-doc ul{padding-left:20px;color:var(--text-2)}.legal-doc p{color:var(--text-2)}
+
+@media (max-width:860px){
+  :root{--nav-h:56px;--gutter:16px;--sec-pad:clamp(48px,8svh,64px)}
+  .hero-grid,.grid3,.grid2,.offer,.co-grid,footer .cols{grid-template-columns:minmax(0,1fr)}
+  header.nav img{height:32px}
+  header.nav .btn{display:none}
+  .topbar{font-size:13px}
+
+  /* hero gestapeld: kop, uitleg, CTA (altijd in beeld), dan voordelen en mockup */
+  .landing>section.hero{--hero-pad:clamp(16px,3.5svh,32px);--hero-gap:clamp(12px,2.2svh,20px)}
+  .hero-grid{gap:clamp(24px,5svh,40px)}
+  .hero h1{font-size:clamp(32px,min(9.6vw,5.6svh),44px)}
+  .lead{font-size:17px}
+  .hero-copy{align-items:stretch}
+  .hero-cta{order:3;margin-top:0}
+  .hero-cta .btn{width:100%}
+  .hero-copy .checks{order:4}
+  .hero-img{max-width:min(100%,320px);max-height:46svh}
+
+  .pain-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "phone" "body"}
+  .phone{width:min(100%,340px)}
+  .pain-turn{flex-direction:column;align-items:flex-start}
+
+  /* checkout mobiel: formulier vlak (geen kaartrand), compacte stappenbalk, knop in het eerste scherm */
+  .co-fields{grid-template-columns:minmax(0,1fr)}
+  .checkout .co-form{padding:0;background:none;border:0;border-radius:0}
+  .checkout .steps-bar{flex-wrap:nowrap;gap:6px;font-size:12.5px}
+  .checkout .steps-bar span{padding:3px 8px;white-space:nowrap}
+  .checkout h2{font-size:clamp(22px,6.4vw,26px)}
+  .checkout .co-form .t2{font-size:15px;line-height:1.5}
+  .checkout label{font-size:14px;margin:10px 0 6px}
+  .checkout .cb{font-size:14px;line-height:1.5;margin:10px 0}
+  .co-pay{margin-top:14px}
+
+  .offer{gap:32px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--card);border-top:1px solid var(--line);transform:translateY(100%);visibility:hidden;transition:transform .24s var(--ease),visibility 0s linear .24s}
+  .sticky-cta.show{transform:none;visibility:visible;transition:transform .24s var(--ease)}
+  .landing{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+}
+@media (max-width:359px){
+  .hide-xs{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sticky-cta,.sticky-cta.show{transition:none}
+  .ex-typing span,.phone-input i{animation:none}
+}

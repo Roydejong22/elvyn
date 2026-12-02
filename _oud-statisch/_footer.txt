@@ -1,0 +1,8 @@
+<footer><div class="wrap"><div class="cols">
+<div><img src="logo-wit.svg" alt="ElvynMethode.nl" style="height:36px"><p style="margin-top:16px">De Elvyn Methode helpt ouders kalm, zakelijk en kindgericht te communiceren met een moeilijke of toxische ex-partner.</p></div>
+<div class="links"><h4>Informatie</h4><a href="index.html#methode">De methode</a><a href="index.html#faq">Veelgestelde vragen</a><a href="checkout.html">Bestellen</a></div>
+<div class="links"><h4>Juridisch</h4><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacy.html">Privacyverklaring</a><a href="#" class="js-mail">Contact</a></div>
+</div>
+<div class="legal">© <span id="yr"></span> Elvyn · KvK 42225012 · R. Ritzemastraat 11 B, 9965 TD Leens · Alle prijzen zijn inclusief btw.<br>De Elvyn Methode is een communicatiehulpmiddel en geen vervanging voor persoonlijk juridisch, psychologisch of medisch advies.</div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();document.querySelectorAll('.js-mail').forEach(a=>{a.href='mailto:'+ELVYN.email;if(a.dataset.show!==undefined)a.textContent=ELVYN.email});</script>

@@ -1,0 +1,294 @@
+<!doctype html><html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ElvynMethode.nl — richting: kalm, standvastig, een beetje warm.
+   Wereld: 's avonds aan de keukentafel met de telefoon; navy en perzik uit de bundel.
+   Warm neutraal palet, één accent (perzik), signatuur: de perzikkleurige handgetrokken onderstreping. */
+:root{
+  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;
+  --ink:#13223a;--text-2:#4f5666;--muted:#6f7482;
+  --line:rgba(19,34,58,.09);--line-2:rgba(19,34,58,.16);
+  --accent:#f4ab8c;--accent-ink:#b4532c;--navy:#13223a;--navy-2:#1c2d48;
+  --pos:#2f7d55;--neg:#b8443a;
+  --r-ctl:10px;--r-card:16px;--r-panel:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;font-weight:400}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 16px;color:var(--ink)}
+h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em}
+h3{font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;margin-bottom:8px}
+p{margin:0 0 16px}
+a{color:var(--accent-ink)}img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.narrow{max-width:760px}
+.center{text-align:center}.muted{color:var(--muted)}.t2{color:var(--text-2)}
+.lead{font-size:19px;line-height:1.55;color:var(--text-2);max-width:36rem}
+.center .lead{margin-left:auto;margin-right:auto}
+.kicker{display:block;font-size:15px;font-weight:500;color:var(--accent-ink);margin-bottom:12px}
+.num{font-variant-numeric:tabular-nums}
+
+/* signatuur: handgetrokken onderstreping */
+.swoosh{position:relative;white-space:nowrap}
+.swoosh:after{content:"";position:absolute;left:2%;right:2%;bottom:-.12em;height:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q100 1 197 8' stroke='%23f4ab8c' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+
+/* iconen */
+.i{flex:none;display:inline-block;vertical-align:-3px}
+
+/* topbalk + navigatie */
+.topbar{background:var(--navy);color:#e9e4da;text-align:center;font-size:14px;padding:8px 16px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header.nav img{height:36px;display:block}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:var(--accent);color:var(--navy);font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;border-radius:var(--r-ctl);border:0;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:#f19c78}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.small{height:36px;padding:0 16px;font-size:15px}
+.btn.block{display:flex;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:active{transform:none}
+
+/* secties */
+section{padding:96px 0}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head.center{margin-left:auto;margin-right:auto}
+
+/* hero */
+.hero{padding:64px 0 80px;min-height:calc(100vh - 100px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
+.hero h1{margin-bottom:24px}
+.hero .lead{margin-bottom:24px}
+.hero-img{width:100%;max-width:540px;display:block;margin:0 auto;filter:drop-shadow(0 24px 32px rgba(19,34,58,.16))}
+.checks{list-style:none;padding:0;margin:0 0 32px}
+.checks li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;color:var(--text-2)}
+.checks li .i{color:var(--accent-ink);margin-top:4px}
+.meta{margin:16px 0 0;font-size:14px;color:var(--muted)}
+
+/* kaarten */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.alt .card{background:var(--bg)}
+.card p{margin:0;color:var(--text-2)}
+.card .i{color:var(--muted);margin-bottom:12px;display:block}
+
+/* moment: het gesprek */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-panel);padding:24px}
+.chat-label{font-size:14px;font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.chat-label .dot{width:8px;height:8px;border-radius:50%}
+.bubble{max-width:88%;padding:12px 16px;border-radius:16px;margin:0 0 8px;font-size:16px;line-height:1.5}
+.bubble.them{background:var(--raised);border-bottom-left-radius:4px}
+.bubble.you{margin-left:auto;background:#fbe2d6;border-bottom-right-radius:4px}
+.bubble.bad{background:#f3dcd8}
+.bubble small{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.chat-result{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+
+/* stappen */
+.steps{counter-reset:s}
+.step{position:relative;padding-left:56px;margin:0 0 24px}
+.step:last-child{margin-bottom:0}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--raised);color:var(--ink);font-weight:600;display:grid;place-items:center;font-size:15px}
+.step b{font-weight:600}
+
+/* aanbod */
+.offer{background:var(--navy);color:#e9e4da;border-radius:var(--r-panel);padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.offer h2{color:#fff}
+.offer .kicker{color:var(--accent)}
+.offer .checks li{color:#d9d4cb}.offer .checks li .i{color:var(--accent)}
+.pricebox{background:var(--navy-2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;text-align:center}
+.offer-img{width:100%;max-width:240px;display:block;margin:0 auto 16px}
+.price{font-family:"Fraunces",serif;font-weight:500;font-size:64px;color:#fff;line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+.price s{font-size:24px;color:#9aa3b5;margin-right:12px;font-weight:400}
+.pricebox .small{font-size:14px;color:#a7aebd;margin:0 0 24px}
+.pricebox .pay{font-size:14px;color:#a7aebd;margin:16px 0 0}
+.guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;margin-top:24px}
+.guarantee .i{color:var(--accent-ink);margin-top:3px}
+.guarantee p{margin:0;color:var(--text-2)}
+
+/* faq */
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:12px 0 0;color:var(--text-2)}
+
+/* footer */
+footer{background:#0e1d31;color:#b9bfcb;padding:48px 0 32px;font-size:15px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px;font-weight:600}
+footer .links a{display:block;margin-bottom:4px}
+footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:32px;padding-top:20px;font-size:13px;color:#8d95a6}
+.sticky-cta{display:none}
+
+/* checkout */
+.co-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start}
+label{display:block;font-weight:600;margin:16px 0 8px;font-size:15px}
+input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r-ctl);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cb{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin:16px 0;color:var(--text-2)}
+.cb input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.summary-line{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.summary-line.total{font-weight:600;font-size:18px;border:0}
+.steps-bar{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:24px;flex-wrap:wrap}
+.steps-bar span{padding:4px 12px;border-radius:6px;background:var(--raised)}
+.steps-bar .on{background:var(--navy);color:#fff}
+.legal-doc h2{font-size:24px;margin-top:40px}.legal-doc{padding:48px 24px 96px}
+.legal-doc ul{padding-left:20px;color:var(--text-2)}.legal-doc p{color:var(--text-2)}
+
+@media (max-width:860px){
+  .hero-grid,.grid3,.grid2,.offer,.co-grid,footer .cols{grid-template-columns:1fr}
+  section{padding:64px 0}.hero{padding:48px 0 56px;min-height:0}
+  .hero-img{max-width:320px}
+  .offer{padding:32px 24px;gap:32px}.price{font-size:52px}
+  .wrap{padding:0 16px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:var(--card);border-top:1px solid var(--line);z-index:20}
+  body.landing{padding-bottom:76px}header.nav .btn{display:none}
+}
+</style>
+<script>window.ELVYN={stripePaymentLink:"https://buy.stripe.com/JOUW_LINK_HIER",prijs:"37",vanPrijs:"97",email:"info@elvynmethode.nl"};</script>
+<script src="config.js"></script>
+
+<title>Wat Stuur Ik Terug? – 150+ kant-en-klare berichten | ElvynMethode.nl</title>
+<meta name="description" content="150+ kant-en-klare berichten voor moeders met een narcistische (ex-)partner. Kalm, zakelijk en kindgericht antwoorden, ontwikkeld met drie echtscheidingsadvocaten. €37, direct toegang.">
+<meta property="og:title" content="Wat Stuur Ik Terug? – De Elvyn Methode"><meta property="og:description" content="150+ kant-en-klare berichten om kalm en zakelijk te antwoorden aan je ex"><meta property="og:image" content="mockup.webp">
+</head><body class="landing">
+<div class="topbar">Introductieprijs <span class="num">€37</span> · direct in je mailbox</div>
+<header class="nav"><div class="wrap"><a href="index.html"><img src="logo.svg" alt="ElvynMethode.nl"></a><a class="btn small" href="checkout.html">Direct toegang – €37</a></div></header>
+
+
+<!-- 1. Hero -->
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<h1>Weet altijd wat je je ex <span class="swoosh">terugstuurt</span></h1>
+<p class="lead">150+ kant-en-klare berichten voor moeders met een narcistische (ex-)partner. Kalm, zakelijk en gericht op de kinderen, ook als hij uitlokt of dreigt. Ontwikkeld door Roy de Jong met drie echtscheidingsadvocaten.</p>
+<ul class="checks">
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Binnen twee minuten het juiste antwoord, kopiëren en aanpassen</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Berichten die je gerust aan je advocaat of de rechter laat zien</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Rust voor jou, en de kinderen buiten het conflict</span></li>
+</ul>
+<a class="btn" href="checkout.html">Ja, ik wil rust – €37 <svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+<p class="meta">Direct toegang · 30 dagen Rust-garantie · Betalen met iDEAL</p>
+</div>
+<img class="hero-img" src="mockup.webp" alt="De bundel Wat Stuur Ik Terug? naast een telefoon met voorbeeldberichten" width="1223" height="1286" fetchpriority="high">
+</div></section>
+
+<!-- 2. Probleem -->
+<section class="alt"><div class="wrap">
+<div class="section-head center"><h2>Herken je dit?</h2>
+<p class="lead">Je telefoon trilt, je ziet zijn naam en je maag trekt samen</p></div>
+<div class="grid3">
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></svg><h3>Je wordt steeds uitgelokt</h3><p>Verwijten, schuldgevoel, halve waarheden. Elke reactie wordt tegen je gebruikt.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg><h3>Je verliest uren per week</h3><p>Typen, wissen, opnieuw typen. Vriendinnen laten meelezen. En toch twijfel je nog.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /> <path d="M7 21h10" /> <path d="M12 3v18" /> <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><h3>Je bent bang voor de rechtszaak</h3><p>Eén emotioneel bericht kan in een dossier belanden. Dat weet hij ook.</p></div>
+</div></div></section>
+
+<!-- 3. Oplossing: hetzelfde bericht, twee antwoorden -->
+<section id="methode"><div class="wrap">
+<div class="section-head center"><span class="kicker">De Elvyn Methode</span><h2>Communiceren als een professional</h2>
+<p class="lead">Geen emotie, geen escalatie, geen haakjes. Wel duidelijke, respectvolle berichten over de kinderen, die je achteraf trots laat zien.</p></div>
+<div class="grid2">
+<div class="chat">
+<p class="chat-label"><span class="dot" style="background:var(--neg)"></span>Zonder methode</p>
+<div class="bubble them">De kinderen willen eigenlijk bij mij wonen.<small>22:47</small></div>
+<div class="bubble you bad">Doe niet zo belachelijk, jij was altijd degene die te laat was. Ze willen jou niet eens zien.<small>22:49</small></div>
+<p class="chat-result">Escalatie, en een bericht dat in het dossier tegen je werkt</p>
+</div>
+<div class="chat">
+<p class="chat-label"><span class="dot" style="background:var(--pos)"></span>Met de Elvyn Methode</p>
+<div class="bubble them">De kinderen willen eigenlijk bij mij wonen.<small>22:47</small></div>
+<div class="bubble you">Dat bespreken we later, wanneer het rustig is. Tot die tijd houden we ons aan het ouderschapsplan. Woensdag 17:00 haal ik ze op.<small>08:15</small></div>
+<p class="chat-result">Rust, duidelijkheid en een constructief beeld van jou als ouder</p>
+</div>
+</div></div></section>
+
+<!-- 4. Inhoud -->
+<section class="alt"><div class="wrap">
+<div class="section-head center"><h2>Wat zit er in de bundel?</h2><p class="lead">150+ berichten, geordend per situatie, zodat je binnen seconden vindt wat je nodig hebt</p></div>
+<div class="grid3">
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /> <path d="M8 14h.01" /> <path d="M12 14h.01" /> <path d="M16 14h.01" /> <path d="M8 18h.01" /> <path d="M12 18h.01" /> <path d="M16 18h.01" /></svg><h3>Omgang en planning</h3><p>Overdrachten, vakanties, feestdagen, wijzigingen en no-shows.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12" /> <path d="M4 14h9" /> <path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2" /></svg><h3>Geld en alimentatie</h3><p>Kosten van de kinderen, achterstanden en verzoeken om onderbouwing.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg><h3>Grenzen stellen</h3><p>Reageren op beledigingen, dreigementen en schuldgevoel, zonder te escaleren.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><h3>School, zorg en gezondheid</h3><p>Afstemming over school, artsen, therapie en belangrijke beslissingen.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /> <path d="m9 13 2 2 4-4" /></svg><h3>Een sterk dossier</h3><p>Feitelijke, controleerbare en kindgerichte formuleringen, plus tips om goed te documenteren.</p></div>
+<div class="card"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /> <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg><h3>Narcisme Detox-principes</h3><p>De grey rock- en BIFF-aanpak: kort, informatief, vriendelijk en standvastig.</p></div>
+</div></div></section>
+
+<!-- 5. Wie zitten erachter -->
+<section><div class="wrap grid2" style="align-items:center;gap:48px">
+<div><span class="kicker">Wie zitten erachter</span><h2>Gemaakt door een ervaringsdeskundige en drie echtscheidingsadvocaten</h2>
+<p class="t2">Roy de Jong ontwikkelde de Elvyn Methode vanuit eigen ervaring: hoe houd je het hoofd koel als elk bericht een strijd wordt? Samen met drie echtscheidingsadvocaten is elk bericht getoetst op toon, duidelijkheid en hoe het overkomt bij een advocaat, mediator of rechter.</p>
+<p class="muted">Het resultaat zijn berichten die menselijk klinken en professioneel overeind blijven.</p></div>
+<div class="card steps" style="padding:32px">
+<h3 style="margin-bottom:24px">Zo werkt het</h3>
+<div class="step"><b>Bestel de bundel</b><br><span class="t2">Veilig afrekenen voor <span class="num">€37</span>.</span></div>
+<div class="step"><b>Ontvang direct je download</b><br><span class="t2">De link staat binnen enkele minuten in je mailbox.</span></div>
+<div class="step"><b>Zoek je situatie, kopieer, verstuur</b><br><span class="t2">Pas namen en data aan en je bent klaar.</span></div>
+</div></div></section>
+
+<!-- 6. Voorbeelden uit de praktijk -->
+<section class="alt"><div class="wrap">
+<div class="section-head center"><h2>Drie situaties, drie antwoorden</h2><p class="lead">Zo klinkt een antwoord volgens de methode: kort, feitelijk en over de kinderen</p></div>
+<div class="grid3">
+<div class="chat"><p class="chat-label">Hij dreigt met de rechter</p><div class="bubble them">Als je zo doet, zie je me bij de rechter.</div><div class="bubble you">Dat is jouw keuze. Ik blijf me aan de gemaakte afspraken houden.</div></div>
+<div class="chat"><p class="chat-label">Hij komt niet opdagen</p><div class="bubble them">Lukt vandaag niet, regel jij het maar.</div><div class="bubble you">Begrepen. De kinderen blijven vandaag bij mij. Volgende overdracht is zaterdag 10:00 zoals afgesproken.</div></div>
+<div class="chat"><p class="chat-label">Hij valt je persoonlijk aan</p><div class="bubble them">Je bent echt een slechte moeder.</div><div class="bubble you">Ik reageer alleen op berichten over de kinderen. Is er iets wat zij nodig hebben?</div></div>
+</div></div></section>
+
+<!-- 7. Aanbod -->
+<section id="aanbod"><div class="wrap">
+<div class="offer">
+<div><span class="kicker">De Elvyn Methode</span><h2>Wat Stuur Ik <span class="swoosh">Terug?</span></h2>
+<ul class="checks" style="margin:24px 0 0">
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>150+ kant-en-klare berichten, per situatie geordend</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Getoetst door drie echtscheidingsadvocaten</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Gids om een sterk communicatiedossier op te bouwen</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Grey rock- en BIFF-spiekbrief voor noodmomenten</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>Direct toegang, werkt op je telefoon</span></li>
+<li><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>30 dagen Rust-garantie</span></li>
+</ul></div>
+<div class="pricebox"><img class="offer-img" src="mockup.webp" alt="" loading="lazy" width="1223" height="1286">
+<div class="price"><s class="js-van-wrap">€<span class="js-van">97</span></s>€<span class="js-prijs">37</span></div>
+<p class="small">Introductieprijs · eenmalig · incl. btw · geen abonnement</p>
+<a class="btn block" href="checkout.html">Bestel nu <svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+<p class="pay">iDEAL · creditcard · Bancontact · Apple Pay</p></div>
+</div>
+<div class="guarantee"><svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg><p><b>30 dagen Rust-garantie.</b> Merk je binnen 30 dagen geen verschil in de rust die je ervaart? Stuur ons een mail en je krijgt je <span class="num">€37</span> terug, zonder gedoe.</p></div>
+</div></section>
+
+<!-- 8. FAQ -->
+<section id="faq" class="alt"><div class="wrap narrow">
+<div class="section-head center"><h2>Veelgestelde vragen</h2></div>
+<details><summary>Is dit juridisch advies?</summary><p>Nee. De berichten zijn opgesteld met echtscheidingsadvocaten, maar de bundel vervangt geen persoonlijk advies van je eigen advocaat of mediator. Twijfel je over een specifieke situatie, overleg dan met je advocaat.</p></details>
+<details><summary>Werkt het ook als mijn ex geen narcist is?</summary><p>Ja. De methode werkt bij elke moeizame of conflictueuze ex-partner. Zakelijk en kindgericht communiceren helpt altijd.</p></details>
+<details><summary>Hoe ontvang ik de bundel?</summary><p>Direct na betaling zie je een bevestigingspagina en ontvang je een e-mail met je downloadlink.</p></details>
+<details><summary>Kan ik de berichten aanpassen?</summary><p>Zeker. Elk bericht heeft invulplekken voor namen, data en afspraken. Je past ze in een paar seconden aan op jouw situatie.</p></details>
+<details><summary>Kan ik mijn aankoop herroepen?</summary><p>Omdat je direct toegang krijgt tot digitale inhoud, vervalt het wettelijke herroepingsrecht zodra de levering is begonnen. Je geeft daar bij het afrekenen uitdrukkelijk toestemming voor. Daarnaast geldt altijd onze 30 dagen Rust-garantie: ben je niet tevreden, dan krijg je je geld terug. Zie de <a href="algemene-voorwaarden.html">algemene voorwaarden</a>.</p></details>
+</div></section>
+
+<!-- 9. Slot -->
+<section><div class="wrap narrow center">
+<h2>Jij bepaalt vanaf vandaag de toon</h2>
+<p class="lead" style="margin-bottom:32px">Voor minder dan een uur advocatenkosten heb je voor elke situatie het juiste antwoord klaarstaan</p>
+<a class="btn" href="checkout.html">Ja, ik wil rust – €37 <svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>
+</div></section>
+
+<div class="sticky-cta"><a class="btn block" href="checkout.html">Ja, ik wil rust – €37 <svg class="i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a></div>
+<footer><div class="wrap"><div class="cols">
+<div><img src="logo-wit.svg" alt="ElvynMethode.nl" style="height:36px"><p style="margin-top:16px">De Elvyn Methode helpt ouders kalm, zakelijk en kindgericht te communiceren met een moeilijke of toxische ex-partner.</p></div>
+<div class="links"><h4>Informatie</h4><a href="index.html#methode">De methode</a><a href="index.html#faq">Veelgestelde vragen</a><a href="checkout.html">Bestellen</a></div>
+<div class="links"><h4>Juridisch</h4><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacy.html">Privacyverklaring</a><a href="#" class="js-mail">Contact</a></div>
+</div>
+<div class="legal">© <span id="yr"></span> Elvyn · KvK 42225012 · R. Ritzemastraat 11 B, 9965 TD Leens · Alle prijzen zijn inclusief btw.<br>De Elvyn Methode is een communicatiehulpmiddel en geen vervanging voor persoonlijk juridisch, psychologisch of medisch advies.</div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();document.querySelectorAll('.js-mail').forEach(a=>{a.href='mailto:'+ELVYN.email;if(a.dataset.show!==undefined)a.textContent=ELVYN.email});</script>
+
+<script>
+document.querySelectorAll('.js-prijs').forEach(e=>e.textContent=ELVYN.prijs);
+document.querySelectorAll('.js-van').forEach(e=>e.textContent=ELVYN.vanPrijs);
+if(!ELVYN.vanPrijs)document.querySelectorAll('.js-van-wrap').forEach(e=>e.remove());
+</script>
+</body></html>

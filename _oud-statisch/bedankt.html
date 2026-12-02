@@ -1,0 +1,178 @@
+<!doctype html><html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* ElvynMethode.nl — richting: kalm, standvastig, een beetje warm.
+   Wereld: 's avonds aan de keukentafel met de telefoon; navy en perzik uit de bundel.
+   Warm neutraal palet, één accent (perzik), signatuur: de perzikkleurige handgetrokken onderstreping. */
+:root{
+  --bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;
+  --ink:#13223a;--text-2:#4f5666;--muted:#6f7482;
+  --line:rgba(19,34,58,.09);--line-2:rgba(19,34,58,.16);
+  --accent:#f4ab8c;--accent-ink:#b4532c;--navy:#13223a;--navy-2:#1c2d48;
+  --pos:#2f7d55;--neg:#b8443a;
+  --r-ctl:10px;--r-card:16px;--r-panel:20px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;font-weight:400}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.1;margin:0 0 16px;color:var(--ink)}
+h1{font-size:clamp(40px,5.4vw,64px);letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.015em}
+h3{font-family:inherit;font-size:18px;font-weight:600;line-height:1.35;margin-bottom:8px}
+p{margin:0 0 16px}
+a{color:var(--accent-ink)}img{max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}.narrow{max-width:760px}
+.center{text-align:center}.muted{color:var(--muted)}.t2{color:var(--text-2)}
+.lead{font-size:19px;line-height:1.55;color:var(--text-2);max-width:36rem}
+.center .lead{margin-left:auto;margin-right:auto}
+.kicker{display:block;font-size:15px;font-weight:500;color:var(--accent-ink);margin-bottom:12px}
+.num{font-variant-numeric:tabular-nums}
+
+/* signatuur: handgetrokken onderstreping */
+.swoosh{position:relative;white-space:nowrap}
+.swoosh:after{content:"";position:absolute;left:2%;right:2%;bottom:-.12em;height:.22em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 9 Q100 1 197 8' stroke='%23f4ab8c' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+
+/* iconen */
+.i{flex:none;display:inline-block;vertical-align:-3px}
+
+/* topbalk + navigatie */
+.topbar{background:var(--navy);color:#e9e4da;text-align:center;font-size:14px;padding:8px 16px}
+header.nav{position:sticky;top:0;z-index:10;background:rgba(247,244,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header.nav img{height:36px;display:block}
+
+/* knoppen */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;background:var(--accent);color:var(--navy);font:600 16px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;border-radius:var(--r-ctl);border:0;cursor:pointer;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.btn:hover{background:#f19c78}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.btn.small{height:36px;padding:0 16px;font-size:15px}
+.btn.block{display:flex;width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn[disabled]:active{transform:none}
+
+/* secties */
+section{padding:96px 0}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:640px;margin-bottom:48px}
+.section-head.center{margin-left:auto;margin-right:auto}
+
+/* hero */
+.hero{padding:64px 0 80px;min-height:calc(100vh - 100px);display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;width:100%}
+.hero h1{margin-bottom:24px}
+.hero .lead{margin-bottom:24px}
+.hero-img{width:100%;max-width:540px;display:block;margin:0 auto;filter:drop-shadow(0 24px 32px rgba(19,34,58,.16))}
+.checks{list-style:none;padding:0;margin:0 0 32px}
+.checks li{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px;color:var(--text-2)}
+.checks li .i{color:var(--accent-ink);margin-top:4px}
+.meta{margin:16px 0 0;font-size:14px;color:var(--muted)}
+
+/* kaarten */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px}
+.alt .card{background:var(--bg)}
+.card p{margin:0;color:var(--text-2)}
+.card .i{color:var(--muted);margin-bottom:12px;display:block}
+
+/* moment: het gesprek */
+.chat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-panel);padding:24px}
+.chat-label{font-size:14px;font-weight:600;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+.chat-label .dot{width:8px;height:8px;border-radius:50%}
+.bubble{max-width:88%;padding:12px 16px;border-radius:16px;margin:0 0 8px;font-size:16px;line-height:1.5}
+.bubble.them{background:var(--raised);border-bottom-left-radius:4px}
+.bubble.you{margin-left:auto;background:#fbe2d6;border-bottom-right-radius:4px}
+.bubble.bad{background:#f3dcd8}
+.bubble small{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.chat-result{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--text-2)}
+
+/* stappen */
+.steps{counter-reset:s}
+.step{position:relative;padding-left:56px;margin:0 0 24px}
+.step:last-child{margin-bottom:0}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--raised);color:var(--ink);font-weight:600;display:grid;place-items:center;font-size:15px}
+.step b{font-weight:600}
+
+/* aanbod */
+.offer{background:var(--navy);color:#e9e4da;border-radius:var(--r-panel);padding:48px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.offer h2{color:#fff}
+.offer .kicker{color:var(--accent)}
+.offer .checks li{color:#d9d4cb}.offer .checks li .i{color:var(--accent)}
+.pricebox{background:var(--navy-2);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px;text-align:center}
+.offer-img{width:100%;max-width:240px;display:block;margin:0 auto 16px}
+.price{font-family:"Fraunces",serif;font-weight:500;font-size:64px;color:#fff;line-height:1;margin:8px 0;font-variant-numeric:tabular-nums}
+.price s{font-size:24px;color:#9aa3b5;margin-right:12px;font-weight:400}
+.pricebox .small{font-size:14px;color:#a7aebd;margin:0 0 24px}
+.pricebox .pay{font-size:14px;color:#a7aebd;margin:16px 0 0}
+.guarantee{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;margin-top:24px}
+.guarantee .i{color:var(--accent-ink);margin-top:3px}
+.guarantee p{margin:0;color:var(--text-2)}
+
+/* faq */
+details{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:0 0 12px}
+summary{font-weight:600;cursor:pointer}
+details p{margin:12px 0 0;color:var(--text-2)}
+
+/* footer */
+footer{background:#0e1d31;color:#b9bfcb;padding:48px 0 32px;font-size:15px}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px;font-weight:600}
+footer .links a{display:block;margin-bottom:4px}
+footer .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:32px;padding-top:20px;font-size:13px;color:#8d95a6}
+.sticky-cta{display:none}
+
+/* checkout */
+.co-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:start}
+label{display:block;font-weight:600;margin:16px 0 8px;font-size:15px}
+input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r-ctl);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.cb{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;margin:16px 0;color:var(--text-2)}
+.cb input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--navy)}
+.summary-line{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.summary-line.total{font-weight:600;font-size:18px;border:0}
+.steps-bar{display:flex;gap:8px;font-size:14px;color:var(--muted);margin-bottom:24px;flex-wrap:wrap}
+.steps-bar span{padding:4px 12px;border-radius:6px;background:var(--raised)}
+.steps-bar .on{background:var(--navy);color:#fff}
+.legal-doc h2{font-size:24px;margin-top:40px}.legal-doc{padding:48px 24px 96px}
+.legal-doc ul{padding-left:20px;color:var(--text-2)}.legal-doc p{color:var(--text-2)}
+
+@media (max-width:860px){
+  .hero-grid,.grid3,.grid2,.offer,.co-grid,footer .cols{grid-template-columns:1fr}
+  section{padding:64px 0}.hero{padding:48px 0 56px;min-height:0}
+  .hero-img{max-width:320px}
+  .offer{padding:32px 24px;gap:32px}.price{font-size:52px}
+  .wrap{padding:0 16px}
+  .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:var(--card);border-top:1px solid var(--line);z-index:20}
+  body.landing{padding-bottom:76px}header.nav .btn{display:none}
+}
+</style>
+<script>window.ELVYN={stripePaymentLink:"https://buy.stripe.com/JOUW_LINK_HIER",prijs:"37",vanPrijs:"97",email:"info@elvynmethode.nl"};</script>
+<script src="config.js"></script>
+
+<title>Bedankt – De Elvyn Methode</title><meta name="robots" content="noindex">
+</head><body>
+<header class="nav"><div class="wrap"><a href="index.html"><img src="logo.svg" alt="ElvynMethode.nl"></a><a class="btn small" href="checkout.html">Direct toegang – €37</a></div></header>
+
+<section><div class="wrap narrow center">
+<div class="steps-bar" style="justify-content:center"><span>1. Methode</span><span>2. Betalen</span><span class="on">3. Download</span></div>
+<h1 style="font-size:clamp(36px,4.6vw,52px)">Bedankt<span id="nm"></span>, je bestelling is gelukt</h1>
+<p class="lead">Je ontvangt binnen enkele minuten een e-mail met je downloadlink en je factuur. Niets gezien? Kijk even in je spam of mail ons via <a href="#" class="js-mail" data-show>info@elvynmethode.nl</a>.</p>
+<div class="card steps" style="text-align:left;margin-top:32px;padding:32px"><h3 style="margin-bottom:24px">Zo haal je er direct het meeste uit</h3>
+<div class="step"><b>Lees eerst de Narcisme Detox-spiekbrief</b><br><span class="muted">5 minuten. Daarmee herken je meteen welk bericht je nodig hebt.</span></div>
+<div class="step"><b>Reageer nooit meteen</b><br><span class="muted">Wacht minimaal een uur, zoek het juiste bericht en pas het aan.</span></div>
+<div class="step"><b>Bewaar alles</b><br><span class="muted">Screenshot of exporteer gesprekken. Je dossier groeit vanaf vandaag in jouw voordeel.</span></div></div>
+</div></section>
+<footer><div class="wrap"><div class="cols">
+<div><img src="logo-wit.svg" alt="ElvynMethode.nl" style="height:36px"><p style="margin-top:16px">De Elvyn Methode helpt ouders kalm, zakelijk en kindgericht te communiceren met een moeilijke of toxische ex-partner.</p></div>
+<div class="links"><h4>Informatie</h4><a href="index.html#methode">De methode</a><a href="index.html#faq">Veelgestelde vragen</a><a href="checkout.html">Bestellen</a></div>
+<div class="links"><h4>Juridisch</h4><a href="algemene-voorwaarden.html">Algemene voorwaarden</a><a href="privacy.html">Privacyverklaring</a><a href="#" class="js-mail">Contact</a></div>
+</div>
+<div class="legal">© <span id="yr"></span> Elvyn · KvK 42225012 · R. Ritzemastraat 11 B, 9965 TD Leens · Alle prijzen zijn inclusief btw.<br>De Elvyn Methode is een communicatiehulpmiddel en geen vervanging voor persoonlijk juridisch, psychologisch of medisch advies.</div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();document.querySelectorAll('.js-mail').forEach(a=>{a.href='mailto:'+ELVYN.email;if(a.dataset.show!==undefined)a.textContent=ELVYN.email});</script>
+
+<script>try{const n=sessionStorage.getItem('elvyn_naam');if(n)document.getElementById('nm').textContent=', '+n}catch(_){}</script>
+</body></html>

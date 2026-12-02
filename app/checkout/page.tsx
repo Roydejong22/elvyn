@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import { Nav } from "@/components/Nav";
 import { ELVYN } from "@/lib/config";
+import { Review } from "@/components/Review";
 import { CheckoutForm } from "./CheckoutForm";
 
 export const metadata: Metadata = {
@@ -36,12 +37,13 @@ export default function Checkout() {
                 Vul je gegevens in. Je rekent daarna veilig af via Stripe (iDEAL, creditcard, Bancontact, Apple Pay).
               </p>
               <CheckoutForm />
+              <Review className="review-mobile" />
             </div>
             <aside>
               <div className="card">
                 <h3>Je bestelling</h3>
-                <img className="co-img" src="/mockup.webp" alt="" width={1223} height={1286} />
-                <div className="summary-line">
+                <div className="summary-line co-product">
+                  <img className="co-img" src="/mockup.webp" alt="" width={1223} height={1286} />
                   <span>
                     Wat Stuur Ik Terug? – De Elvyn Methode
                     <br />
@@ -59,6 +61,7 @@ export default function Checkout() {
                   <span>Totaal (incl. btw)</span>
                   <span>€{ELVYN.prijs}</span>
                 </div>
+                <Review className="review-desktop" />
                 <ul className="checks co-checks">
                   {voordelen.map((t) => (
                     <li key={t}>

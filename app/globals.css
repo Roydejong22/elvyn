@@ -211,8 +211,15 @@ section.checkout{padding:clamp(16px,3.5svh,40px) 0 clamp(24px,5svh,64px)}
 .checkout .cb{font-size:clamp(14px,calc(10px + .7svh),15px)}
 .co-pay{margin-top:clamp(12px,2.4svh,24px)}
 .co-trust{font-size:14px;margin:clamp(8px,1.6svh,16px) 0 0}
-.co-img{display:block;width:auto;height:auto;max-width:140px;max-height:clamp(60px,calc(25svh - 90px),147px);margin:0 auto clamp(2px,.8svh,6px)}
+.co-product{align-items:center}
+.co-product>span:nth-of-type(1){flex:1}
+.co-img{display:block;flex:none;width:56px;height:auto;margin:0}
 .checkout .summary-line{padding:clamp(8px,1.6svh,12px) 0}
+.review{margin:clamp(10px,1.8svh,16px) 0 0;padding:clamp(12px,2.2svh,18px) clamp(14px,2.2svh,18px);background:var(--raised);border-radius:12px}
+.stars{font-size:15px;line-height:1;letter-spacing:2px;color:var(--accent-ink)}
+.review blockquote{margin:clamp(6px,1svh,8px) 0;font-family:var(--font-serif),Georgia,serif;font-size:clamp(15px,calc(10px + .9svh),17px);line-height:1.4;color:var(--ink)}
+.review figcaption{font-size:14px;font-weight:600;color:var(--text-2)}
+.review-mobile{display:none}
 .co-checks{font-size:clamp(15px,calc(10px + .8svh),16px);line-height:1.5;margin:clamp(10px,2svh,16px) 0 0}
 label{display:block;font-weight:600;margin:clamp(10px,1.8svh,16px) 0 8px;font-size:15px}
 input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r-ctl);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
@@ -263,6 +270,8 @@ input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:
   .checkout label{font-size:14px;margin:10px 0 6px}
   .checkout .cb{font-size:14px;line-height:1.5;margin:10px 0}
   .co-pay{margin-top:14px}
+  .review-desktop{display:none}
+  .review-mobile{display:block;margin-top:16px}
 
   .offer{gap:32px}
   .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--card);border-top:1px solid var(--line);transform:translateY(100%);visibility:hidden;transition:transform .24s var(--ease),visibility 0s linear .24s}

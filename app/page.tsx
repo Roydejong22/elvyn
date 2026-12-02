@@ -221,8 +221,18 @@ export default function Home() {
 
       {/* 5. Wie zitten erachter */}
       <section>
-        <div className="wrap grid2" style={{ alignItems: "center", gap: 48 }}>
-          <div>
+        <div className="wrap team-grid">
+          <figure className="team-photo">
+            <img
+              src="/advocaten.webp"
+              alt="De drie echtscheidingsadvocaten die aan de Elvyn Methode meewerkten"
+              width={1200}
+              height={800}
+              loading="lazy"
+            />
+            <figcaption>De drie echtscheidingsadvocaten die elk bericht toetsten</figcaption>
+          </figure>
+          <div className="team-copy">
             <span className="kicker">Wie zitten erachter</span>
             <h2>Gemaakt door een ervaringsdeskundige en drie echtscheidingsadvocaten</h2>
             <p className="t2">
@@ -232,8 +242,8 @@ export default function Home() {
             </p>
             <p className="muted">Het resultaat zijn berichten die menselijk klinken en professioneel overeind blijven.</p>
           </div>
-          <div className="card steps" style={{ padding: 32 }}>
-            <h3 style={{ marginBottom: 24 }}>Zo werkt het</h3>
+          <div className="card steps team-steps">
+            <h3>Zo werkt het</h3>
             <div className="step">
               <b>Bestel de bundel</b>
               <br />

@@ -155,6 +155,18 @@ section{padding:var(--sec-pad) 0}
 .step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--raised);color:var(--ink);font-weight:600;display:grid;place-items:center;font-size:15px}
 .step b{font-weight:600}
 
+/* wie zitten erachter: foto advocaten + tekst, stappen als rij eronder */
+.team-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"photo copy" "steps steps";gap:clamp(20px,3.6svh,40px) clamp(32px,5vw,64px);align-items:center}
+.team-photo{grid-area:photo;margin:0}
+.team-photo img{display:block;width:100%;height:auto;max-height:clamp(200px,calc(70svh - 200px),440px);object-fit:contain;object-position:bottom;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.team-photo figcaption{margin-top:6px;font-size:14px;color:var(--muted);text-align:center}
+.team-copy{grid-area:copy}
+.team-copy h2{font-size:clamp(28px,min(3vw,4.6svh),38px)}
+.team-copy p:last-child{margin-bottom:0}
+.team-steps{grid-area:steps;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px 32px;align-items:start;padding:clamp(18px,3svh,28px) clamp(20px,3vw,32px)}
+.team-steps h3{margin:7px 0 0;white-space:nowrap}
+.team-steps .step{margin:0}
+
 /* aanbod */
 .offer{background:var(--navy);color:#e9e4da;border-radius:var(--r-panel);padding:clamp(32px,6svh,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
 .offer h2{color:#fff}
@@ -231,6 +243,11 @@ input[type=text],input[type=email]{width:100%;height:48px;padding:0 16px;border:
   .hero-cta .btn{width:100%}
   .hero-copy .checks{order:4}
   .hero-img{max-width:min(100%,320px);max-height:46svh}
+
+  .team-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo" "steps"}
+  .team-photo img{max-height:none}
+  .team-steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  .team-steps h3{margin:0}
 
   .pain-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "phone" "body"}
   .phone{width:min(100%,340px)}

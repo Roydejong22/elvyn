@@ -9,7 +9,10 @@ const sans = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500", "600"]
 
 export const metadata: Metadata = {
   metadataBase: new URL(ELVYN.siteUrl),
+  title: { default: "ClearReply", template: "%s | ClearReply.nl" },
   icons: { icon: "/favicon.svg" },
+  openGraph: { siteName: "ClearReply.nl", locale: "nl_NL", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // viewportFit "cover" maakt env(safe-area-inset-*) beschikbaar (notch, home-indicator).

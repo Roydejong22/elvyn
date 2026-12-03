@@ -5,17 +5,62 @@ import { Icon, type IconName } from "@/components/Icon";
 import { Nav } from "@/components/Nav";
 import { StickyCta } from "@/components/StickyCta";
 import { AngryChat } from "@/components/AngryChat";
+import { Inline } from "@/components/blog/Inhoud";
+import { JsonLd } from "@/components/JsonLd";
 import { ELVYN } from "@/lib/config";
+import { SITE, abs, organisatie, product } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Wat Stuur Ik Terug? – 150+ kant-en-klare berichten | ElvynMethode.nl",
+  // 58 tekens: past in Google, met het hoofdzoekwoord "narcistische ex"
+  title: { absolute: "Wat stuur ik terug? 150+ berichten voor je narcistische ex" },
   description:
-    "150+ kant-en-klare berichten voor moeders met een narcistische (ex-)partner. Kalm, zakelijk en kindgericht antwoorden, ontwikkeld met drie echtscheidingsadvocaten. €37, direct toegang.",
+    "150+ kant-en-klare berichten voor moeders met een narcistische ex. Kalm, zakelijk en kindgericht antwoorden, getoetst door drie echtscheidingsadvocaten.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Wat Stuur Ik Terug? – De Elvyn Methode",
+    title: "Wat Stuur Ik Terug? – ClearReply",
     description: "150+ kant-en-klare berichten om kalm en zakelijk te antwoorden aan je ex",
+    url: "/",
     images: ["/mockup.webp"],
   },
+};
+
+const faq: [string, string][] = [
+  [
+    "Is dit juridisch advies?",
+    "Nee. De berichten zijn opgesteld met echtscheidingsadvocaten, maar de bundel vervangt geen persoonlijk advies van je eigen advocaat of mediator. Twijfel je over een specifieke situatie, overleg dan met je advocaat.",
+  ],
+  [
+    "Werkt het ook als mijn ex geen narcist is?",
+    "Ja. De methode werkt bij elke moeizame of conflictueuze ex-partner. Zakelijk en kindgericht communiceren helpt altijd.",
+  ],
+  ["Hoe ontvang ik de bundel?", "Direct na betaling zie je een bevestigingspagina en ontvang je een e-mail met je downloadlink."],
+  [
+    "Kan ik de berichten aanpassen?",
+    "Zeker. Elk bericht heeft invulplekken voor namen, data en afspraken. Je past ze in een paar seconden aan op jouw situatie.",
+  ],
+  [
+    "Kan ik mijn aankoop herroepen?",
+    "Omdat je direct toegang krijgt tot digitale inhoud, vervalt het wettelijke herroepingsrecht zodra de levering is begonnen. Je geeft daar bij het afrekenen uitdrukkelijk toestemming voor. Daarnaast geldt altijd onze 30 dagen Rust-garantie: ben je niet tevreden, dan krijg je je geld terug. Zie de [algemene voorwaarden](/algemene-voorwaarden).",
+  ],
+];
+
+const zonderOpmaak = (t: string) => t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
+
+const structuurData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organisatie,
+    product,
+    { "@type": "WebSite", "@id": abs("/#website"), name: SITE.naam, url: SITE.url, inLanguage: "nl-NL", publisher: { "@id": abs("/#organisatie") } },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map(([vraag, antwoord]) => ({
+        "@type": "Question",
+        name: vraag,
+        acceptedAnswer: { "@type": "Answer", text: zonderOpmaak(antwoord) },
+      })),
+    },
+  ],
 };
 
 // Op heel smalle schermen (<360px) valt "150+" weg, zodat de knop op één regel blijft.
@@ -85,6 +130,7 @@ function Cards({ items }: { items: [IconName, string, string][] }) {
 export default function Home() {
   return (
     <div className="landing">
+      <JsonLd data={structuurData} />
       <div className="topbar">
         Introductieprijs <span className="num">€{ELVYN.prijs}</span> · direct in je mailbox
       </div>
@@ -168,7 +214,7 @@ export default function Home() {
       <section id="methode">
         <div className="wrap">
           <div className="section-head center">
-            <span className="kicker">De Elvyn Methode</span>
+            <span className="kicker">ClearReply</span>
             <h2>Communiceren als een professional</h2>
             <p className="lead">
               Geen emotie, geen escalatie, geen haakjes. Wel duidelijke, respectvolle berichten over de kinderen, die je
@@ -193,7 +239,7 @@ export default function Home() {
             <div className="chat">
               <p className="chat-label">
                 <span className="dot" style={{ background: "var(--pos)" }} />
-                Met de Elvyn Methode
+                Met ClearReply
               </p>
               <div className="bubble them">
                 De kinderen willen eigenlijk bij mij wonen.<small>22:47</small>
@@ -225,7 +271,7 @@ export default function Home() {
           <figure className="team-photo">
             <img
               src="/advocaten.webp"
-              alt="De drie echtscheidingsadvocaten die aan de Elvyn Methode meewerkten"
+              alt="De drie echtscheidingsadvocaten die aan ClearReply meewerkten"
               width={1200}
               height={800}
               loading="lazy"
@@ -236,7 +282,7 @@ export default function Home() {
             <span className="kicker">Wie zitten erachter</span>
             <h2>Gemaakt door een ervaringsdeskundige en drie echtscheidingsadvocaten</h2>
             <p className="t2">
-              Roy de Jong ontwikkelde de Elvyn Methode vanuit eigen ervaring: hoe houd je het hoofd koel als elk bericht
+              Roy de Jong ontwikkelde ClearReply vanuit eigen ervaring: hoe houd je het hoofd koel als elk bericht
               een strijd wordt? Samen met drie echtscheidingsadvocaten is elk bericht getoetst op toon, duidelijkheid en
               hoe het overkomt bij een advocaat, mediator of rechter.
             </p>
@@ -289,7 +335,7 @@ export default function Home() {
         <div className="wrap">
           <div className="offer">
             <div>
-              <span className="kicker">De Elvyn Methode</span>
+              <span className="kicker">ClearReply</span>
               <h2>
                 Wat Stuur Ik <span className="swoosh">Terug?</span>
               </h2>
@@ -323,41 +369,20 @@ export default function Home() {
           <div className="section-head center">
             <h2>Veelgestelde vragen</h2>
           </div>
-          <details>
-            <summary>Is dit juridisch advies?</summary>
-            <p>
-              Nee. De berichten zijn opgesteld met echtscheidingsadvocaten, maar de bundel vervangt geen persoonlijk
-              advies van je eigen advocaat of mediator. Twijfel je over een specifieke situatie, overleg dan met je
-              advocaat.
-            </p>
-          </details>
-          <details>
-            <summary>Werkt het ook als mijn ex geen narcist is?</summary>
-            <p>
-              Ja. De methode werkt bij elke moeizame of conflictueuze ex-partner. Zakelijk en kindgericht communiceren
-              helpt altijd.
-            </p>
-          </details>
-          <details>
-            <summary>Hoe ontvang ik de bundel?</summary>
-            <p>Direct na betaling zie je een bevestigingspagina en ontvang je een e-mail met je downloadlink.</p>
-          </details>
-          <details>
-            <summary>Kan ik de berichten aanpassen?</summary>
-            <p>
-              Zeker. Elk bericht heeft invulplekken voor namen, data en afspraken. Je past ze in een paar seconden aan op
-              jouw situatie.
-            </p>
-          </details>
-          <details>
-            <summary>Kan ik mijn aankoop herroepen?</summary>
-            <p>
-              Omdat je direct toegang krijgt tot digitale inhoud, vervalt het wettelijke herroepingsrecht zodra de
-              levering is begonnen. Je geeft daar bij het afrekenen uitdrukkelijk toestemming voor. Daarnaast geldt altijd
-              onze 30 dagen Rust-garantie: ben je niet tevreden, dan krijg je je geld terug. Zie de{" "}
-              <Link href="/algemene-voorwaarden">algemene voorwaarden</Link>.
-            </p>
-          </details>
+          {faq.map(([vraag, antwoord]) => (
+            <details key={vraag}>
+              <summary>{vraag}</summary>
+              <p>
+                <Inline tekst={antwoord} />
+              </p>
+            </details>
+          ))}
+          <p className="faq-blog">
+            Meer weten? Lees op de blog over{" "}
+            <Link href="/blog/communiceren-met-narcistische-ex">communiceren met een narcistische ex</Link>,{" "}
+            <Link href="/blog/co-ouderschap-met-een-narcist">co-ouderschap</Link> en{" "}
+            <Link href="/blog/communicatiedossier-opbouwen">een sterk dossier opbouwen</Link>.
+          </p>
         </div>
       </section>
 

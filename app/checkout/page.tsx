@@ -7,7 +7,7 @@ import { Review } from "@/components/Review";
 import { CheckoutForm } from "./CheckoutForm";
 
 export const metadata: Metadata = {
-  title: "Afrekenen – Wat Stuur Ik Terug?",
+  title: "Afrekenen",
   robots: { index: false },
 };
 
@@ -45,7 +45,7 @@ export default function Checkout() {
                 <div className="summary-line co-product">
                   <img className="co-img" src="/mockup.webp" alt="" width={1223} height={1286} />
                   <span>
-                    Wat Stuur Ik Terug? – De Elvyn Methode
+                    Wat Stuur Ik Terug? – ClearReply
                     <br />
                     <small className="muted">150+ berichten · digitale download</small>
                   </span>

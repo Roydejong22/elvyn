@@ -1,4 +1,4 @@
-# Elvyn — website + funnel (Next.js)
+# ClearReply — website + funnel (Next.js)
 
 ## Starten
 ```
@@ -29,7 +29,7 @@ Na betaling komt de klant terug op `/bedankt?session_id=…`, en die pagina cont
 
 1. Kopieer `.env.example` naar `.env.local` en zet `STRIPE_SECRET_KEY` (Stripe → Ontwikkelaars → API-sleutels).
    Zet dezelfde variabele in Vercel → Project → Settings → Environment Variables.
-2. Standaard wordt de €37-prijs van het product "Elvyn - NarcismeDetox" gebruikt. Een andere prijs? Zet `STRIPE_PRICE_ID`.
+2. Standaard wordt de €37-prijs van het product "ClearReply - NarcismeDetox" gebruikt. Een andere prijs? Zet `STRIPE_PRICE_ID`.
 3. Testen: gebruik een `sk_test_…`-sleutel met een testprijs (`STRIPE_PRICE_ID`). In testmodus kun je iDEAL en Bancontact
    op de Stripe-pagina laten slagen of mislukken.
 4. Levering van de download: zet het PDF-bestand achter de bevestigingsmail (Stripe → Instellingen → E-mails klant,
@@ -38,12 +38,12 @@ Na betaling komt de klant terug op `/bedankt?session_id=…`, en die pagina cont
 Alleen iDEAL en Bancontact, zonder kaart? Haal `"card"` weg uit `betaalmethoden` in `lib/config.ts`.
 
 ## Online zetten
-Importeer de map/repository in Vercel (herkent Next.js automatisch) en koppel het domein elvynmethode.nl.
+Importeer de map/repository in Vercel (herkent Next.js automatisch) en koppel het domein clearreply.nl.
 
 ## Nog zelf invullen
 - `public/logo.svg` en `public/logo-wit.svg` → vervang door je echte logo (zelfde bestandsnaam).
 - Reviews met "Voorbeeldreview" → vervang door **echte** reviews (verzonnen reviews zijn misleidend en verboden).
-- E-mailadres in `lib/config.ts` (nu `info@elvynmethode.nl`).
+- E-mailadres in `lib/config.ts` (nu `info@clearreply.nl`).
 - Laat de AV en privacyverklaring even nalezen door één van je advocaten.
 
 ## Design

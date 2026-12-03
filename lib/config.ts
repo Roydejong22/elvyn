@@ -2,7 +2,7 @@
    Betalen gaat via Stripe Checkout (iDEAL, Bancontact en kaart/Apple Pay).
    Nodig als omgevingsvariabelen (.env.local of Vercel):
      STRIPE_SECRET_KEY  – geheime sleutel uit Stripe → Ontwikkelaars → API-sleutels (sk_live_… of sk_test_…)
-     STRIPE_PRICE_ID    – optioneel; standaard de €37-prijs van "Elvyn - NarcismeDetox"
+     STRIPE_PRICE_ID    – optioneel; standaard de €37-prijs van "ClearReply - NarcismeDetox"
    Let op: een sk_test_-sleutel werkt niet met de live prijs-ID hieronder; maak dan een testprijs en zet STRIPE_PRICE_ID.
    Geen van-prijs tonen? Zet vanPrijs op "". */
 export const ELVYN = {
@@ -12,6 +12,6 @@ export const ELVYN = {
   betaalmethoden: ["ideal", "bancontact", "card"] as const,
   prijs: "37",
   vanPrijs: "97",
-  email: "info@elvynmethode.nl",
-  siteUrl: "https://elvynmethode.nl",
+  email: "info@clearreply.nl",
+  siteUrl: "https://clearreply.nl",
 };

@@ -3,7 +3,11 @@ import { Footer } from "@/components/Footer";
 import { Mail } from "@/components/Mail";
 import { Nav } from "@/components/Nav";
 
-export const metadata: Metadata = { title: "Privacyverklaring – Elvyn" };
+export const metadata: Metadata = {
+  title: "Privacyverklaring",
+  description: "Lees hoe ClearReply omgaat met je persoonsgegevens bij het bestellen van ClearReply.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function Privacy() {
   return (
@@ -13,14 +17,14 @@ export default function Privacy() {
         <h1>Privacyverklaring</h1>
         <p className="muted">Versie 1.0 · laatst bijgewerkt op 2 december 2026</p>
         <p>
-          Elvyn respecteert je privacy. Zeker bij een onderwerp als een moeilijke scheiding begrijpen we hoe gevoelig dat
+          ClearReply respecteert je privacy. Zeker bij een onderwerp als een moeilijke scheiding begrijpen we hoe gevoelig dat
           is. In deze verklaring lees je welke gegevens we verwerken, waarom en welke rechten je hebt, in overeenstemming
           met de Algemene Verordening Gegevensbescherming (AVG).
         </p>
 
         <h2>1. Wie is verantwoordelijk?</h2>
         <p>
-          Elvyn, R. Ritzemastraat 11 B, 9965 TD Leens, KvK 42225012, e-mail <Mail />, is verwerkingsverantwoordelijke.
+          ClearReply, R. Ritzemastraat 11 B, 9965 TD Leens, KvK 42225012, e-mail <Mail />, is verwerkingsverantwoordelijke.
         </p>
 
         <h2>2. Welke gegevens verwerken wij?</h2>

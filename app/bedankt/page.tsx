@@ -7,7 +7,7 @@ import { Nav } from "@/components/Nav";
 import { Naam } from "./Naam";
 
 export const metadata: Metadata = {
-  title: "Bedankt – De Elvyn Methode",
+  title: "Bedankt",
   robots: { index: false },
 };
 

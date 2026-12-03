@@ -6,7 +6,7 @@ export function Nav() {
     <header className="nav">
       <div className="wrap">
         <Link href="/">
-          <img src="/logo.svg" alt="ElvynMethode.nl" />
+          <img src="/logo.svg" alt="ClearReply.nl" />
         </Link>
         <Link className="btn small" href="/checkout">
           Direct toegang – €{ELVYN.prijs}

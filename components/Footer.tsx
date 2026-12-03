@@ -7,9 +7,9 @@ export function Footer() {
       <div className="wrap">
         <div className="cols">
           <div>
-            <img src="/logo-wit.svg" alt="ElvynMethode.nl" style={{ height: 36 }} />
+            <img src="/logo-wit.svg" alt="ClearReply.nl" style={{ height: 36 }} />
             <p style={{ marginTop: 16 }}>
-              De Elvyn Methode helpt ouders kalm, zakelijk en kindgericht te communiceren met een moeilijke of
+              ClearReply helpt ouders kalm, zakelijk en kindgericht te communiceren met een moeilijke of
               toxische ex-partner.
             </p>
           </div>
@@ -17,6 +17,7 @@ export function Footer() {
             <h4>Informatie</h4>
             <Link href="/#methode">De methode</Link>
             <Link href="/#faq">Veelgestelde vragen</Link>
+            <Link href="/blog">Blog</Link>
             <Link href="/checkout">Bestellen</Link>
           </div>
           <div className="links">
@@ -30,7 +31,7 @@ export function Footer() {
           © {new Date().getFullYear()} Elvyn · KvK 42225012 · R. Ritzemastraat 11 B, 9965 TD Leens · Alle prijzen zijn
           inclusief btw.
           <br />
-          De Elvyn Methode is een communicatiehulpmiddel en geen vervanging voor persoonlijk juridisch, psychologisch of
+          ClearReply is een communicatiehulpmiddel en geen vervanging voor persoonlijk juridisch, psychologisch of
           medisch advies.
         </div>
       </div>

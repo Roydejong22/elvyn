@@ -7,7 +7,7 @@ export function Naam() {
   const [naam, setNaam] = useState("");
   useEffect(() => {
     try {
-      setNaam(sessionStorage.getItem("elvyn_naam") ?? "");
+      setNaam(sessionStorage.getItem("clearreply_naam") ?? "");
     } catch {}
   }, []);
   return naam ? <>, {naam}</> : null;

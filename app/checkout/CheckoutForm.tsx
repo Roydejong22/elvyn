@@ -22,7 +22,7 @@ export function CheckoutForm() {
     if (!valid || pending) return;
     setErr("");
     try {
-      sessionStorage.setItem("elvyn_naam", naam.trim());
+      sessionStorage.setItem("clearreply_naam", naam.trim());
     } catch {}
     startTransition(async () => {
       const res = await startCheckout({ naam, email, av, herroep });
